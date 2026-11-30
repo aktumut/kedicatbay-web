@@ -33,6 +33,10 @@ python3 -m unittest discover -s tests -v # mutation tests for every check
 python3 tools/live_check.py https://kedicatbay.net   # after a deploy; writes tools/out/live_check.json
 ```
 
+On a python.org Python whose `Install Certificates.command` was never run, `live_check.py` fails every request with
+`CERTIFICATE_VERIFY_FAILED … unable to get local issuer certificate`. That is the Mac's Python, not the site. Run it as
+`SSL_CERT_FILE=/etc/ssl/cert.pem python3 tools/live_check.py https://kedicatbay.net`; certificate verification stays on.
+
 `tools/check_fonts.py` verifies that every character on every page is in the font subset that draws it; it needs fonttools (`python3 -m venv v && v/bin/pip install fonttools brotli`) and is not run in CI.
 
 CI (`.github/workflows/check.yml`) runs the first two on every pull request and every push to `main`.
