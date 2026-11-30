@@ -78,6 +78,7 @@ h1, h2 {
   font-family: var(--font-display);
   line-height: var(--leading-heading);
   margin: var(--space-section) var(--none) var(--space-item);
+  text-wrap: balance;
 }
 h1 {
   font-size: var(--size-title);
@@ -89,12 +90,14 @@ h2 {
 }
 p, ul {
   margin: var(--none) var(--none) var(--space-block);
+  text-wrap: pretty;
 }
 ul {
   padding-left: var(--space-list-indent);
 }
 li {
   margin-bottom: var(--space-item);
+  text-wrap: pretty;
 }
 strong {
   font-weight: var(--weight-bold);
@@ -132,10 +135,12 @@ a {
 .line {
   font-size: var(--size-line);
   font-weight: var(--weight-semibold);
+  text-wrap: balance;
 }
 .soon {
   color: var(--ink-secondary);
   font-size: var(--size-small);
+  text-wrap: balance;
 }
 footer {
   max-width: var(--measure-landing);
