@@ -1,0 +1,7 @@
+# machine-local and regenerated
+.DS_Store
+tools/out/
+__pycache__/
+*.pyc
+venv/
+.venv/
