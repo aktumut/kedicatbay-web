@@ -1,0 +1,161 @@
+/* Kedi Cat Bay site. One sheet, one :root block; values from the game's design/tokens.css.
+   Contrast on --paper (#fdf1da), WCAG 2.x, computed 2026-11-30:
+     --ink #4a3026            10.78 : 1  (body text, needs 7 : 1)
+     --ink-secondary #6b4636   7.35 : 1  (masthead, soon line, footer)
+     --link #a15c39            4.57 : 1  (needs 4.5 : 1)
+   --link is the token --amber-under (#a9603c, 4.24 : 1, fails AA) darkened in its own hue
+   (HSL hue 20 deg, saturation held, lightness 44.9% -> 43.9%) until it passed. */
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-style: normal; font-display: swap; src: url("/assets/fonts/Baloo2-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/fonts/Baloo2-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/fonts/Nunito-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/fonts/Nunito-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url("/assets/fonts/Nunito-Bold.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --paper: #fdf1da;
+  --paper-edge: #e6d6b8;
+  --ink: #4a3026;
+  --ink-secondary: #6b4636;
+  --amber-under: #a9603c;
+  --link: #a15c39;
+  --font-display: "Baloo 2", cursive;
+  --font-ui: Nunito, system-ui, sans-serif;
+  --size-body: 1.0625rem;
+  --size-title: 1.75rem;
+  --size-heading: 1.25rem;
+  --size-masthead: 1rem;
+  --size-brand: 2.75rem;
+  --size-line: 1.25rem;
+  --size-small: 1rem;
+  --leading-body: 1.6;
+  --leading-heading: 1.3;
+  --leading-brand: 1.1;
+  --tracking-brand: 0.05em;
+  --weight-body: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --measure: 38rem;
+  --measure-landing: 24.5625rem;
+  --frame-w: 393px;
+  --frame-radius: 46px;
+  --shadow-panel: drop-shadow(0 14px 28px rgba(28,12,22,0.5));
+  --space-gutter: 1.25rem;
+  --space-block: 1rem;
+  --space-section: 2rem;
+  --space-item: 0.5rem;
+  --space-list-indent: 1.25rem;
+  --space-page-end: 3rem;
+  --space-landing-top: 2rem;
+  --space-landing-gap: 1.5rem;
+  --underline-offset: 0.15em;
+  --size-text-adjust: 100%;
+  --none: 0;
+  --full: 100%;
+}
+html {
+  -webkit-text-size-adjust: var(--size-text-adjust);
+  text-size-adjust: var(--size-text-adjust);
+}
+body {
+  margin: var(--none);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--size-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(var(--space-page-end) + env(safe-area-inset-bottom));
+  padding-left: calc(var(--space-gutter) + env(safe-area-inset-left));
+  padding-right: calc(var(--space-gutter) + env(safe-area-inset-right));
+}
+main {
+  max-width: var(--measure);
+  margin: var(--none) auto;
+}
+h1, h2 {
+  font-family: var(--font-display);
+  line-height: var(--leading-heading);
+  margin: var(--space-section) var(--none) var(--space-item);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--size-title);
+  font-weight: var(--weight-bold);
+}
+h2 {
+  font-size: var(--size-heading);
+  font-weight: var(--weight-semibold);
+}
+p, ul {
+  margin: var(--none) var(--none) var(--space-block);
+  text-wrap: pretty;
+}
+ul {
+  padding-left: var(--space-list-indent);
+}
+li {
+  margin-bottom: var(--space-item);
+  text-wrap: pretty;
+}
+strong {
+  font-weight: var(--weight-bold);
+}
+.masthead {
+  color: var(--ink-secondary);
+  font-size: var(--size-masthead);
+}
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+  overflow-wrap: anywhere;
+}
+/* Landing and 404 */
+.landing {
+  max-width: var(--measure-landing);
+  text-align: center;
+  padding-top: var(--space-landing-top);
+}
+.landing h1 {
+  font-size: var(--size-brand);
+  line-height: var(--leading-brand);
+  letter-spacing: var(--tracking-brand);
+  margin: var(--none) var(--none) var(--space-landing-gap);
+}
+.frame {
+  display: block;
+  width: min(var(--full), var(--frame-w));
+  height: auto;
+  margin: var(--none) auto var(--space-landing-gap);
+  border-radius: var(--frame-radius);
+  filter: var(--shadow-panel);
+}
+.line {
+  font-size: var(--size-line);
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
+}
+.soon {
+  color: var(--ink-secondary);
+  font-size: var(--size-small);
+  text-wrap: balance;
+}
+footer {
+  max-width: var(--measure-landing);
+  margin: var(--space-section) auto var(--none);
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: var(--size-small);
+}
+.notfound h1 {
+  font-size: var(--size-brand);
+  line-height: var(--leading-brand);
+  letter-spacing: var(--tracking-brand);
+  margin-bottom: var(--space-landing-gap);
+}
+.notfound h1 a {
+  color: var(--ink);
+  text-decoration: none;
+}
