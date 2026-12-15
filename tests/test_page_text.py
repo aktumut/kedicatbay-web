@@ -21,8 +21,18 @@ class PageTextTests(unittest.TestCase):
             with self.assertRaises(PageTextError, msg=bad):
                 html_to_oracle(WRAP % bad)
 
+    def test_footer_is_a_block_and_an_image_is_one_line(self):
+        html = WRAP % ('<main><img src="/a.jpg" alt="A cat."><p>x</p></main>'
+                       '<footer><a href="/p">Privacy</a> · © 2026</footer>')
+        self.assertEqual(html_to_oracle(html), "![A cat.]\nx\nPrivacy · © 2026\n")
+
+    def test_image_without_alt_or_in_a_block_raises(self):
+        for bad in ('<main><img src="/a.jpg"></main>', '<main><p>a<img alt="x"></p></main>'):
+            with self.assertRaises(PageTextError, msg=bad):
+                html_to_oracle(WRAP % bad)
+
     def test_repo_pages_equal_approved_text(self):
-        for name in ("privacy", "support"):
+        for name in ("index", "privacy", "support"):
             got = html_to_oracle((REPO / "site" / (name + ".html")).read_text(encoding="utf-8"))
             self.assertEqual(got, (REPO / "tests" / "approved" / (name + ".approved.txt")).read_text(encoding="utf-8"))
 

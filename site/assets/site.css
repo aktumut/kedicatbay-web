@@ -137,7 +137,8 @@ a {
   font-weight: var(--weight-semibold);
   text-wrap: balance;
 }
-.soon {
+.soon,
+.join {
   color: var(--ink-secondary);
   font-size: var(--size-small);
   text-wrap: balance;
