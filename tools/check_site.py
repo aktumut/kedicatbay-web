@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from page_text import PageTextError, html_to_oracle  # noqa: E402
+from site_rules import STUDIO, check_no_address, studio_problems  # noqa: E402
 from site_scan import PageScan, is_external, srcset_urls  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -21,10 +22,9 @@ TITLES = {"index": "Kedi Cat Bay", "privacy": "Kedi Cat Bay — Privacy policy",
           "support": "Kedi Cat Bay — Support", "404": "Kedi Cat Bay"}
 LINE = "A twilight walk by the sea, and the stray cats who slowly come to trust you."
 SOON = "Coming soon to Google Play and the App Store"
-COPY = "© 2026 Umut Aktaş"
+COPY = "© 2026 Lean Software Studio"
 CSP = ("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; "
        "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-STUDIO = re.compile(r"Lean\s+Software\s+Studio", re.I)
 ON_ATTR = re.compile(r"^on", re.I)
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+?)['\"]?\s*\)", re.I)
 CSS_IMPORT = re.compile(r"@import", re.I)
@@ -95,8 +95,7 @@ def page_problems(path):
             bad.append("<link> external href %s" % attrs["href"])
         if tag == "a" and attrs.get("href") not in ANCHORS:
             bad.append("anchor to %r not allowed" % attrs.get("href"))
-    if STUDIO.search(html):
-        bad.append('"Lean Software Studio" appears')
+    bad += studio_problems(name, html)
     return bad
 
 
@@ -216,7 +215,8 @@ def check_contrast(root, _approved):
 
 CHECKS = [("verbatim_privacy_support", check_verbatim), ("page_rules", check_page_rules),
           ("local_refs", check_local_refs), ("landing", check_landing), ("headers", check_headers),
-          ("no_angle_brackets", check_no_brackets), ("contrast", check_contrast)]
+          ("no_angle_brackets", check_no_brackets), ("contrast", check_contrast),
+          ("no_street_address", check_no_address)]
 
 
 def main(argv=None):
