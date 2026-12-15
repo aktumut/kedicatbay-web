@@ -53,8 +53,14 @@ class LiveCheckTests(unittest.TestCase):
     def test_green_against_a_faithful_server(self):
         code, res = self.run_live(False)
         self.assertEqual(code, 0, res)
-        self.assertEqual([c["status"] for c in res["checks"]].count("pass"), 7)
+        self.assertEqual([c["status"] for c in res["checks"]].count("pass"), 9)
         self.assertEqual([c["name"] for c in res["checks"] if c["status"] == "not_run"], ["www redirect"])
+
+    def test_landing_text_and_og_tags_are_checked(self):
+        code, res = self.run_live(False)
+        names = [c["name"] for c in res["checks"]]
+        self.assertIn("text /", names)
+        self.assertIn("og meta /", names)
 
     def test_set_cookie_is_red(self):
         code, res = self.run_live(True)

@@ -45,3 +45,6 @@ CI (`.github/workflows/check.yml`) runs the first two on every pull request and 
 
 - Fonts: Baloo 2 and Nunito, SIL OFL (licences beside them in `site/assets/fonts/`), woff2 subsets of Basic Latin, Latin-1 Supplement, Latin Extended-A and General Punctuation.
 - `promenade-786.jpg` and `promenade-393.jpg`: a crop of a capture of the game, top 110 px removed, JPEG quality 82; the 393 px copy is the 786 px one resized.
+- `og-1200x630.jpg`: the link-preview picture. A 786 x 413 band cut from the same KCB-94 capture as the promenade frame (top 110 px removed, then rows 814 to 1227, so the cat is in the middle), scaled to 1200 x 630 with Lanczos, JPEG quality 85. The capture is only 786 px wide, so this is a 1.53x upscale; a wider capture would be sharper.
+- `favicon-32.png` and `apple-touch-icon-180.png`: the app icon's paw (KCB-132 A2, `design/assets/Title/app-icon-1024.png` in the game repo) scaled down with Lanczos, nothing else. The 180 px one keeps the paper background, no alpha.
+- The landing's link preview and its "Play it early" line are pinned by `tests/approved/index.approved.txt` and `tools/site_head.py`.

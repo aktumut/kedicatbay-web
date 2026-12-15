@@ -5,7 +5,7 @@
 
 Checks: / /privacy /support answer 200; /nope answers 404; https://www.<host>/ redirects
 (301/308) to the apex; no Set-Cookie on any response; the served privacy and support text
-equals tests/approved/*. Exit 0 = every check passed. A check that cannot apply is "not_run".
+equals tests/approved/* (landing included, with its Play-it-early line); the landing's og/twitter tags are exact. Exit 0 = every check passed. A check that cannot apply is "not_run".
 """
 import argparse
 import http.client
@@ -16,11 +16,13 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from page_text import PageTextError, html_to_oracle  # noqa: E402
+from site_head import og_problems  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 TIMEOUT_S = 20
 PAGES = ("/", "/privacy", "/support")
 MISSING = "/nope"
+LINE = "A twilight walk by the sea, and the stray cats who slowly come to trust you."
 REDIRECTS = (301, 308)
 
 
@@ -53,8 +55,8 @@ def run(base, skip_www=False):
         bodies[path] = body
         cookies += [path for k, _ in headers if k.lower() == "set-cookie"]
         add("GET " + path, "pass" if code == want else "fail", "status %d, want %d" % (code, want))
-    for name in ("privacy", "support"):
-        path = "/" + name
+    for name in ("index", "privacy", "support"):
+        path = "/" if name == "index" else "/" + name
         want = (REPO / "tests" / "approved" / (name + ".approved.txt")).read_text(encoding="utf-8")
         try:
             got = html_to_oracle(bodies[path])
@@ -63,6 +65,11 @@ def run(base, skip_www=False):
             continue
         add("text " + path, "pass" if got == want else "fail",
             "equals approved text" if got == want else "served text differs from approved")
+    try:
+        bad = og_problems(bodies["/"], LINE)
+    except KeyError:
+        bad = ["landing not fetched"]
+    add("og meta /", "fail" if bad else "pass", "; ".join(bad) or "og and twitter tags exact")
     bare = host.split(":")[0]
     if skip_www or bare.endswith(".pages.dev") or bare in ("localhost", "127.0.0.1") or bare.startswith("www."):
         add("www redirect", "not_run", "no www.<host> to test for " + bare)

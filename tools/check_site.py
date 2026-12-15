@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from page_text import PageTextError, html_to_oracle  # noqa: E402
+from site_head import check_head_meta, icon_link_problems  # noqa: E402
 from site_rules import STUDIO, check_no_address, studio_problems  # noqa: E402
 from site_scan import PageScan, is_external, srcset_urls  # noqa: E402
 
@@ -22,6 +23,7 @@ TITLES = {"index": "Kedi Cat Bay", "privacy": "Kedi Cat Bay — Privacy policy",
           "support": "Kedi Cat Bay — Support", "404": "Kedi Cat Bay"}
 LINE = "A twilight walk by the sea, and the stray cats who slowly come to trust you."
 SOON = "Coming soon to Google Play and the App Store"
+JOIN = ('<p class="join">Play it early: write to <a href="%s">hello@leansoftwarestudio.com</a></p>' % MAIL)
 COPY = "© 2026 Lean Software Studio"
 CSP = ("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; "
        "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -42,7 +44,7 @@ def pages(root):
 
 def check_verbatim(root, approved):
     bad = []
-    for name in ("privacy", "support"):
+    for name in ("index", "privacy", "support"):
         try:
             got = html_to_oracle(read(root / (name + ".html")))
         except (PageTextError, OSError) as e:
@@ -55,7 +57,7 @@ def check_verbatim(root, approved):
         html = read(root / (name + ".html"))
         if html.count("<main") != 1:
             bad.append("%s: expected exactly one <main>" % name)
-    return not bad, "\n".join(bad) or "privacy and support equal the approved text"
+    return not bad, "\n".join(bad) or "index, privacy and support equal the approved text"
 
 
 def page_problems(path):
@@ -73,8 +75,7 @@ def page_problems(path):
     if not any(a.get("name") == "robots" and a.get("content") == "noindex" for a in metas):
         bad.append("no robots noindex meta")
     links = [a for t, a in scan.tags if t == "link"]
-    if not any(a.get("rel") == "icon" and a.get("href") == "data:," for a in links):
-        bad.append('no <link rel="icon" href="data:,">')
+    bad += icon_link_problems(links)
     if not any(a.get("rel") == "stylesheet" and a.get("href") == "/assets/site.css" for a in links):
         bad.append("no stylesheet link to /assets/site.css")
     if (scan.title or "").strip() != TITLES.get(name):
@@ -165,9 +166,11 @@ def check_landing(root, _approved):
     for want in ("/privacy", "/support"):
         if want not in hrefs:
             bad.append("no link to " + want)
+    if JOIN not in html:
+        bad.append("exact join line missing")
     if COPY not in html:
         bad.append("copyright text missing")
-    return not bad, "\n".join(bad) or "landing has the line, coming-soon text, footer links and copyright"
+    return not bad, "\n".join(bad) or "landing has the line, coming-soon text, join line, footer links and copyright"
 
 
 def check_headers(root, _approved):
@@ -213,8 +216,9 @@ def check_contrast(root, _approved):
     return not bad, "\n".join(bad + out)
 
 
-CHECKS = [("verbatim_privacy_support", check_verbatim), ("page_rules", check_page_rules),
-          ("local_refs", check_local_refs), ("landing", check_landing), ("headers", check_headers),
+CHECKS = [("verbatim_approved_text", check_verbatim), ("page_rules", check_page_rules),
+          ("local_refs", check_local_refs), ("landing", check_landing), ("head_meta", lambda r, a: check_head_meta(r, a, LINE)),
+          ("headers", check_headers),
           ("no_angle_brackets", check_no_brackets), ("contrast", check_contrast),
           ("no_street_address", check_no_address)]
 

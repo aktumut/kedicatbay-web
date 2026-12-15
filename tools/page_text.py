@@ -1,14 +1,14 @@
 """html_to_oracle(html): rendered text of a page body in the approved-text format.
 
 Port of Chunkfall's pageText.js. One block per line: "# " h1, "## " h2, "- " li,
-else paragraph; <strong> -> **x**; links keep their visible text; <br> stays literal.
+else paragraph; <footer> is a paragraph; <img alt="x"> is the line "![x]"; <strong> -> **x**; links keep their visible text; <br> stays literal.
 Takes <body> only, strips comments, decodes entities, collapses whitespace.
 Raises PageTextError on anything it does not know.
 """
 import re
 
 NAMED = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'", "nbsp": " "}
-BLOCKS = {"h1": "# ", "h2": "## ", "li": "- ", "p": ""}
+BLOCKS = {"h1": "# ", "h2": "## ", "li": "- ", "p": "", "footer": ""}
 CONTAINERS = {"main", "ul"}
 INLINE = {"strong", "a"}
 BODY_RE = re.compile(r"<body\b[^>]*>([\s\S]*?)</body>", re.I)
@@ -16,6 +16,7 @@ ENTITY_RE = re.compile(r"&(#x[0-9a-f]+|#\d+|[a-z]+);", re.I)
 TOKEN_RE = re.compile(r"<(/?)([a-z0-9]+)\b[^>]*>|([^<]+)|(<)", re.I)
 COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
 SPACE_RE = re.compile(r"\s+")
+ALT_RE = re.compile(r'\balt="([^"]*)"', re.I)
 
 
 class PageTextError(Exception):
@@ -80,6 +81,11 @@ def html_to_oracle(html):
                     raise PageTextError("unbalanced </%s>" % tag)
             else:
                 stack.append(tag)
+        elif tag == "img":
+            alt = ALT_RE.search(x.group(0))
+            if cur or close or not alt:
+                raise PageTextError("<img> must stand alone and carry alt")
+            lines.append("![%s]" % SPACE_RE.sub(" ", decode_entities(alt.group(1))).strip())
         elif tag in INLINE:
             if not cur:
                 raise PageTextError("<%s> outside block" % tag)
