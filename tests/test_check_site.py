@@ -156,7 +156,7 @@ class CheckSiteTests(unittest.TestCase):
         self.assertRed("headers")
 
     def test_low_contrast_link_is_red(self):
-        self.edit("assets/site.css", "--link: #a15c39;", "--link: #a9603c;")
+        self.edit("assets/site.css", "--link: #a45c3a;", "--link: #a9603c;")
         self.assertRed("contrast")
 
 
