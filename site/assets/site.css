@@ -1,10 +1,9 @@
 /* Kedi Cat Bay site. One sheet, one :root block; values from the game's design/tokens.css.
-   Contrast on --paper (#fdf1da), WCAG 2.x, computed 2026-11-30:
+   Contrast on --paper (#fdf1da), WCAG 2.x, computed 2026-12-25:
      --ink #4a3026            10.78 : 1  (body text, needs 7 : 1)
      --ink-secondary #6b4636   7.35 : 1  (masthead, soon line, footer)
-     --link #a15c39            4.57 : 1  (needs 4.5 : 1)
-   --link is the token --amber-under (#a9603c, 4.24 : 1, fails AA) darkened in its own hue
-   (HSL hue 20 deg, saturation held, lightness 44.9% -> 43.9%) until it passed. */
+     --link #a45c3a            4.50 : 1  (4.501, needs 4.5 : 1)
+   --link is the app's token --amber-under itself since KCB-277 darkened it to #a45c3a (KCB-283). */
 @font-face { font-family: "Baloo 2"; font-weight: 700; font-style: normal; font-display: swap; src: url("/assets/fonts/Baloo2-Bold.woff2") format("woff2"); }
 @font-face { font-family: "Baloo 2"; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/fonts/Baloo2-SemiBold.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/fonts/Nunito-Regular.woff2") format("woff2"); }
@@ -17,8 +16,8 @@
   --paper-edge: #e6d6b8;
   --ink: #4a3026;
   --ink-secondary: #6b4636;
-  --amber-under: #a9603c;
-  --link: #a15c39;
+  --amber-under: #a45c3a;
+  --link: #a45c3a;
   --font-display: "Baloo 2", cursive;
   --font-ui: Nunito, system-ui, sans-serif;
   --size-body: 1.0625rem;
